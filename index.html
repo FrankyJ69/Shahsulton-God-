@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahsultons Gold — Timeless Luxury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E8C96A;
+  --gold-pale:   #F5E8C0;
+  --gold-dark:   #8B6914;
+  --black:       #0A0805;
+  --near-black:  #120F09;
+  --dark:        #1C1710;
+  --mid:         #2E2818;
+  --cream:       #F9F4E8;
+  --text-light:  #D4C49A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom cursor ── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform .15s ease, width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform .35s cubic-bezier(.23,1,.32,1), opacity .2s;
+  opacity: .6;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; background: var(--gold-light); }
+body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 50px; height: 50px; opacity: .3; }
+
+/* ── Noise overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: .03;
+  pointer-events: none; z-index: 9997;
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  padding: 28px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .4s, padding .4s, backdrop-filter .4s;
+}
+nav.scrolled {
+  background: rgba(10,8,5,.88);
+  backdrop-filter: blur(16px);
+  padding: 18px 60px;
+  border-bottom: 1px solid rgba(201,168,76,.15);
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  letter-spacing: .35em;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.nav-logo span { color: var(--cream); font-weight: 400; }
+.nav-links { display: flex; gap: 44px; list-style: none; }
+.nav-links a {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400; font-size: .72rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--text-light); text-decoration: none;
+  position: relative; transition: color .3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-btn {
+  font-family: 'Cinzel', serif; font-size: .65rem;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold); border: 1px solid var(--gold);
+  background: transparent; padding: 10px 24px;
+  cursor: none; transition: all .3s;
+}
+.nav-btn:hover { background: var(--gold); color: var(--black); }
+
+/* ── Hero ── */
+.hero {
+  height: 100vh; min-height: 700px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(139,105,20,.15) 0%, transparent 60%),
+    linear-gradient(175deg, #0A0805 0%, #1a1407 50%, #0A0805 100%);
+}
+.hero-lines {
+  position: absolute; inset: 0; overflow: hidden; opacity: .18;
+}
+.hero-lines svg { width: 100%; height: 100%; }
+.hero-content {
+  position: relative; text-align: center; max-width: 860px;
+  padding: 0 40px;
+  animation: heroFade 1.6s ease forwards;
+}
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-pre {
+  font-family: 'Raleway', sans-serif; font-weight: 400;
+  font-size: .65rem; letter-spacing: .5em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.hero-pre::before, .hero-pre::after {
+  content: ''; display: block; width: 50px; height: 1px; background: var(--gold); opacity: .5;
+}
+.hero-title {
+  font-family: 'Cinzel', serif; font-weight: 400;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  line-height: .95; letter-spacing: .04em;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.hero-title em {
+  font-style: italic; font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; color: var(--gold);
+}
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem); font-weight: 300;
+  color: var(--text-light); margin: 28px 0 48px;
+  letter-spacing: .06em; line-height: 1.5;
+}
+.hero-ctas { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'Cinzel', serif; font-size: .68rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--black); background: var(--gold);
+  border: 1px solid var(--gold); padding: 16px 40px;
+  text-decoration: none; transition: all .35s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold-light); transform: translateX(-100%);
+  transition: transform .35s;
+}
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-ghost {
+  font-family: 'Cinzel', serif; font-size: .68rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold); background: transparent;
+  border: 1px solid rgba(201,168,76,.4); padding: 16px 40px;
+  text-decoration: none; transition: all .35s;
+}
+.btn-ghost:hover { border-color: var(--gold); background: rgba(201,168,76,.06); }
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+.hero-scroll span {
+  font-size: .6rem; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--gold); opacity: .5;
+}
+.hero-scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* ── Section base ── */
+section { padding: 120px 60px; }
+.section-label {
+  font-size: .62rem; letter-spacing: .5em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+}
+.section-title {
+  font-family: 'Cinzel', serif; font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15; color: var(--cream);
+}
+.section-title em {
+  font-style: italic; font-family: 'Cormorant Garamond', serif;
+  font-weight: 300; color: var(--gold);
+}
+
+/* ── About / Story ── */
+.about {
+  background: var(--near-black);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+  align-items: center;
+  border-top: 1px solid rgba(201,168,76,.1);
+  border-bottom: 1px solid rgba(201,168,76,.1);
+}
+.about-image-wrap {
+  position: relative;
+}
+.about-image-wrap::before {
+  content: ''; position: absolute;
+  top: -20px; left: -20px; right: 20px; bottom: 20px;
+  border: 1px solid rgba(201,168,76,.25);
+  pointer-events: none; z-index: 0;
+}
+.about-img {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover; display: block;
+  position: relative; z-index: 1;
+  filter: sepia(.15) brightness(.92);
+}
+.about-img-placeholder {
+  width: 100%; aspect-ratio: 4/5;
+  background:
+    linear-gradient(135deg, #1a1407 0%, #2e2410 40%, #1a1407 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1; overflow: hidden;
+}
+.about-img-placeholder::after {
+  content: '◈';
+  font-size: 5rem; color: rgba(201,168,76,.15);
+}
+.about-text .section-label { margin-bottom: 20px; }
+.about-text .section-title { margin-bottom: 32px; }
+.about-text p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+  line-height: 1.8; color: var(--text-light); margin-bottom: 20px;
+}
+.about-stats {
+  display: flex; gap: 48px; margin-top: 48px;
+  padding-top: 40px; border-top: 1px solid rgba(201,168,76,.15);
+}
+.stat-num {
+  font-family: 'Cinzel', serif; font-size: 2.6rem;
+  color: var(--gold); line-height: 1;
+}
+.stat-label {
+  font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--text-light); margin-top: 6px;
+}
+
+/* ── Collections ── */
+.collections { background: var(--black); }
+.collections-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 60px; flex-wrap: wrap; gap: 24px;
+}
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  gap: 24px;
+}
+.collection-card {
+  position: relative; overflow: hidden; cursor: none;
+  background: var(--dark);
+}
+.collection-card:first-child {
+  grid-column: 1 / 2; grid-row: 1 / 3;
+}
+.collection-card:first-child .card-img { aspect-ratio: 3/4; }
+.card-img {
+  width: 100%; aspect-ratio: 4/5;
+  object-fit: cover; display: block;
+  transition: transform .8s cubic-bezier(.23,1,.32,1), filter .5s;
+  filter: sepia(.2) brightness(.85);
+}
+.card-img-placeholder {
+  width: 100%;
+  background: linear-gradient(160deg, var(--mid) 0%, var(--dark) 100%);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px;
+  transition: transform .8s cubic-bezier(.23,1,.32,1);
+}
+.card-img-placeholder .icon { font-size: 3rem; color: rgba(201,168,76,.3); }
+.card-img-placeholder .label {
+  font-family: 'Raleway', sans-serif; font-size: .6rem;
+  letter-spacing: .3em; text-transform: uppercase; color: rgba(201,168,76,.3);
+}
+.collection-card:first-child .card-img-placeholder { aspect-ratio: 3/4; }
+.collection-card .card-img-placeholder { aspect-ratio: 4/5; }
+
+.collection-card:hover .card-img,
+.collection-card:hover .card-img-placeholder { transform: scale(1.06); }
+.collection-card:hover .card-img { filter: sepia(.1) brightness(.95); }
+
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,8,5,.92) 0%, rgba(10,8,5,.2) 50%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 32px;
+  transition: background .4s;
+}
+.collection-card:hover .card-overlay {
+  background: linear-gradient(to top, rgba(10,8,5,.97) 0%, rgba(10,8,5,.4) 60%, rgba(201,168,76,.05) 100%);
+}
+.card-cat {
+  font-size: .6rem; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.card-name {
+  font-family: 'Cinzel', serif; font-size: 1.3rem;
+  color: var(--cream); margin-bottom: 6px;
+}
+.card-sub {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: .95rem; color: var(--text-light);
+  margin-bottom: 20px;
+}
+.card-link {
+  font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .3s, transform .3s;
+}
+.card-link::after {
+  content: '→'; transition: transform .3s;
+}
+.collection-card:hover .card-link { opacity: 1; transform: translateY(0); }
+.collection-card:hover .card-link:hover::after { transform: translateX(4px); }
+
+/* ── Gold Quality Banner ── */
+.banner {
+  background: linear-gradient(135deg, #1a1407 0%, #2a1e0a 50%, #1a1407 100%);
+  border-top: 1px solid rgba(201,168,76,.2);
+  border-bottom: 1px solid rgba(201,168,76,.2);
+  padding: 80px 60px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,.08) 0%, transparent 70%);
+}
+.banner-title {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 300;
+  color: var(--gold-pale); margin-bottom: 20px; position: relative;
+}
+.banner-sub {
+  font-size: .75rem; letter-spacing: .4em; text-transform: uppercase;
+  color: var(--gold); opacity: .7; position: relative;
+}
+.banner-ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 24px; margin: 32px 0; position: relative;
+}
+.banner-ornament span {
+  font-size: 1.4rem; color: var(--gold); opacity: .5;
+}
+.banner-ornament-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+  opacity: .4;
+}
+.banner-ornament-line:last-child {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+/* ── Craftsmanship ── */
+.craft { background: var(--near-black); }
+.craft-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  margin-top: 64px;
+  border: 1px solid rgba(201,168,76,.12);
+}
+.craft-item {
+  padding: 48px 36px;
+  border-right: 1px solid rgba(201,168,76,.12);
+  transition: background .35s;
+}
+.craft-item:last-child { border-right: none; }
+.craft-item:hover { background: rgba(201,168,76,.04); }
+.craft-icon {
+  font-size: 2rem; color: var(--gold);
+  margin-bottom: 24px; opacity: .7;
+}
+.craft-name {
+  font-family: 'Cinzel', serif; font-size: .95rem;
+  letter-spacing: .1em; color: var(--cream);
+  margin-bottom: 14px;
+}
+.craft-desc {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  line-height: 1.7; color: var(--text-light);
+}
+
+/* ── Showcase / Featured ── */
+.showcase {
+  background: var(--black);
+  display: grid; grid-template-columns: 55% 45%; gap: 0;
+  padding: 0;
+}
+.showcase-visual {
+  height: 600px; position: relative; overflow: hidden;
+}
+.showcase-bg {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #1c1407 0%, #2e2010 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8rem; color: rgba(201,168,76,.15);
+}
+.showcase-info {
+  padding: 80px 70px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid rgba(201,168,76,.1);
+  background: var(--near-black);
+}
+.showcase-info .section-label { margin-bottom: 24px; }
+.showcase-info .section-title { margin-bottom: 24px; }
+.showcase-info p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+  line-height: 1.8; color: var(--text-light); margin-bottom: 40px;
+}
+.showcase-specs {
+  display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px;
+}
+.spec-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(201,168,76,.08);
+  font-size: .8rem;
+}
+.spec-key {
+  letter-spacing: .2em; text-transform: uppercase; color: var(--text-light);
+}
+.spec-val { color: var(--gold); font-family: 'Cinzel', serif; }
+
+/* ── Testimonials ── */
+.testimonials { background: var(--dark); text-align: center; }
+.testimonials .section-label { justify-content: center; }
+.testimonials .section-label::before { display: none; }
+.testimonials .section-title { margin-bottom: 70px; }
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 0;
+}
+.test-card {
+  padding: 40px 36px; background: rgba(201,168,76,.04);
+  border: 1px solid rgba(201,168,76,.1);
+  position: relative;
+  transition: border-color .3s, background .3s;
+}
+.test-card:hover {
+  border-color: rgba(201,168,76,.3);
+  background: rgba(201,168,76,.07);
+}
+.test-quote {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1.1rem; line-height: 1.8; color: var(--text-light);
+  margin-bottom: 28px;
+}
+.test-stars { color: var(--gold); font-size: .85rem; letter-spacing: 4px; margin-bottom: 20px; }
+.test-author {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--cream);
+}
+.test-origin {
+  font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--gold); opacity: .6; margin-top: 4px;
+}
+
+/* ── Contact / Visit ── */
+.contact {
+  background: var(--near-black);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+  border-top: 1px solid rgba(201,168,76,.1);
+}
+.contact-info .section-title { margin-bottom: 32px; }
+.contact-info p {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  line-height: 1.8; color: var(--text-light); margin-bottom: 40px;
+}
+.contact-details { display: flex; flex-direction: column; gap: 24px; }
+.contact-row {
+  display: flex; gap: 20px; align-items: flex-start;
+}
+.contact-icon { color: var(--gold); font-size: 1rem; min-width: 20px; margin-top: 2px; }
+.contact-row-content {}
+.contact-row-label {
+  font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 4px;
+}
+.contact-row-val {
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  color: var(--text-light); line-height: 1.5;
+}
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--gold); opacity: .7;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: rgba(201,168,76,.04);
+  border: 1px solid rgba(201,168,76,.2);
+  color: var(--cream); padding: 14px 16px;
+  font-family: 'Raleway', sans-serif; font-size: .85rem;
+  font-weight: 300; outline: none; cursor: none;
+  transition: border-color .3s, background .3s;
+  -webkit-appearance: none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold); background: rgba(201,168,76,.07);
+}
+.form-group textarea { resize: none; height: 120px; }
+.form-group select option { background: var(--dark); }
+.form-submit {
+  font-family: 'Cinzel', serif; font-size: .68rem;
+  letter-spacing: .28em; text-transform: uppercase;
+  color: var(--black); background: var(--gold);
+  border: none; padding: 16px 40px;
+  cursor: none; transition: background .3s;
+  align-self: flex-start; margin-top: 8px;
+}
+.form-submit:hover { background: var(--gold-light); }
+
+/* ── Footer ── */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,.15);
+  padding: 60px 60px 40px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px; margin-bottom: 50px;
+}
+.footer-brand-name {
+  font-family: 'Cinzel', serif; font-size: 1.1rem;
+  letter-spacing: .3em; color: var(--gold); margin-bottom: 16px;
+}
+.footer-brand-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 1rem; color: var(--text-light); margin-bottom: 24px;
+  line-height: 1.6;
+}
+.footer-social { display: flex; gap: 14px; }
+.social-btn {
+  width: 36px; height: 36px; border: 1px solid rgba(201,168,76,.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: .85rem; text-decoration: none;
+  transition: all .3s;
+}
+.social-btn:hover { border-color: var(--gold); background: rgba(201,168,76,.1); }
+.footer-col-title {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--cream); margin-bottom: 20px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: .8rem; color: var(--text-light); text-decoration: none;
+  letter-spacing: .05em; transition: color .3s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  padding-top: 30px; border-top: 1px solid rgba(201,168,76,.1);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-copy {
+  font-size: .7rem; color: var(--text-light); opacity: .5;
+  letter-spacing: .1em;
+}
+.footer-legal { display: flex; gap: 30px; }
+.footer-legal a {
+  font-size: .65rem; color: var(--text-light); opacity: .5;
+  text-decoration: none; letter-spacing: .1em;
+  transition: opacity .3s;
+}
+.footer-legal a:hover { opacity: 1; }
+
+/* ── Divider ornament ── */
+.ornament-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 20px; padding: 40px 60px;
+}
+.ornament-divider-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,.2), transparent);
+}
+.ornament-divider-icon { color: var(--gold); font-size: 1rem; opacity: .5; }
+
+/* ── Scroll animations ── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .collections-grid { grid-template-columns: 1fr 1fr; }
+  .collection-card:first-child { grid-column: 1; grid-row: 1; }
+  .collection-card:first-child .card-img-placeholder { aspect-ratio: 4/5; }
+  .craft-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  section { padding: 80px 30px; }
+  nav { padding: 20px 30px; }
+  nav.scrolled { padding: 14px 30px; }
+  .nav-links { display: none; }
+  .about { grid-template-columns: 1fr; gap: 50px; }
+  .showcase { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; gap: 60px; }
+  .test-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .collections-grid { grid-template-columns: 1fr; }
+  .craft-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .about-stats { gap: 28px; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ── Navigation ── -->
+
+  <nav id="nav">
+    <a class="nav-logo" href="#">Shahsultons <span>Gold</span></a>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#craft">Craftsmanship</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+    <button class="nav-btn">Book Appointment</button>
+  </nav>
+
+  <!-- ── Hero ── -->
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#C9A84C;stop-opacity:0"/>
+            <stop offset="50%" style="stop-color:#C9A84C;stop-opacity:1"/>
+            <stop offset="100%" style="stop-color:#C9A84C;stop-opacity:0"/>
+          </linearGradient>
+        </defs>
+        <line x1="0" y1="450" x2="1440" y2="450" stroke="url(#lg1)" stroke-width="0.5"/>
+        <line x1="720" y1="0" x2="720" y2="900" stroke="url(#lg1)" stroke-width="0.5"/>
+        <circle cx="720" cy="450" r="280" fill="none" stroke="url(#lg1)" stroke-width="0.5"/>
+        <circle cx="720" cy="450" r="180" fill="none" stroke="url(#lg1)" stroke-width="0.5"/>
+        <circle cx="720" cy="450" r="380" fill="none" stroke="url(#lg1)" stroke-width="0.3"/>
+        <polygon points="720,170 970,520 470,520" fill="none" stroke="url(#lg1)" stroke-width="0.4"/>
+        <polygon points="720,730 970,380 470,380" fill="none" stroke="url(#lg1)" stroke-width="0.4"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-pre">Est. Since Generations</div>
+      <h1 class="hero-title">Shahsultons<br><em>Gold</em></h1>
+      <p class="hero-sub">Where heritage meets artistry — fine gold jewellery crafted for those who cherish the extraordinary</p>
+      <div class="hero-ctas">
+        <a href="#collections" class="btn-primary"><span>Explore Collection</span></a>
+        <a href="#about" class="btn-ghost">Our Legacy</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+
+  <section class="about" id="about">
+    <div class="about-image-wrap reveal">
+      <div class="about-img-placeholder">
+        <div style="text-align:center;padding:40px">
+          <div style="font-size:5rem;color:rgba(201,168,76,.25);margin-bottom:20px">◈</div>
+          <div style="font-family:'Cinzel',serif;letter-spacing:.25em;color:rgba(201,168,76,.35);font-size:.75rem;text-transform:uppercase">Product Image</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(201,168,76,.2);font-size:.9rem;margin-top:8px">Coming Soon</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">Our Heritage</div>
+      <h2 class="section-title reveal reveal-delay-1">A Legacy of <em>Timeless</em> Gold</h2>
+      <p class="reveal reveal-delay-2">Shahsultons Gold was born from a passion for perfection and a deep reverence for the ancient craft of goldsmithing. Each piece in our atelier carries the weight of tradition and the brilliance of innovation.</p>
+      <p class="reveal reveal-delay-2">We source only the finest 18K and 22K gold, ethically procured and transformed by the hands of master artisans whose families have shaped precious metals for generations.</p>
+      <div class="about-stats reveal reveal-delay-3">
+        <div>
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="stat-num">5K+</div>
+          <div class="stat-label">Satisfied Clients</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Certified Gold</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament-divider">
+    <div class="ornament-divider-line"></div>
+    <div class="ornament-divider-icon">✦</div>
+    <div class="ornament-divider-icon">◈</div>
+    <div class="ornament-divider-icon">✦</div>
+    <div class="ornament-divider-line"></div>
+  </div>
+
+  <!-- ── Collections ── -->
+
+  <section class="collections" id="collections">
+    <div class="collections-header">
+      <div>
+        <div class="section-label reveal">Curated Selections</div>
+        <h2 class="section-title reveal reveal-delay-1">Our <em>Collections</em></h2>
+      </div>
+      <a href="#contact" class="btn-ghost reveal">View All Pieces</a>
+    </div>
+    <div class="collections-grid">
+
+```
+  <div class="collection-card reveal">
+    <div class="card-img-placeholder" style="aspect-ratio:3/4">
+      <div class="icon">💍</div>
+      <div class="label">Your Product Image</div>
+    </div>
+    <div class="card-overlay">
+      <div class="card-cat">Signature Series</div>
+      <div class="card-name">Royal Necklaces</div>
+      <div class="card-sub">22K handcrafted gold</div>
+      <a href="#" class="card-link">Discover Piece</a>
+    </div>
+  </div>
+
+  <div class="collection-card reveal reveal-delay-1">
+    <div class="card-img-placeholder">
+      <div class="icon">✨</div>
+      <div class="label">Your Product Image</div>
+    </div>
+    <div class="card-overlay">
+      <div class="card-cat">Bridal Collection</div>
+      <div class="card-name">Wedding Sets</div>
+      <div class="card-sub">Traditional & contemporary</div>
+      <a href="#" class="card-link">Discover Piece</a>
+    </div>
+  </div>
+
+  <div class="collection-card reveal reveal-delay-2">
+    <div class="card-img-placeholder">
+      <div class="icon">💎</div>
+      <div class="label">Your Product Image</div>
+    </div>
+    <div class="card-overlay">
+      <div class="card-cat">Exclusive Range</div>
+      <div class="card-name">Diamond Bangles</div>
+      <div class="card-sub">18K gold with VS diamonds</div>
+      <a href="#" class="card-link">Discover Piece</a>
+    </div>
+  </div>
+
+  <div class="collection-card reveal reveal-delay-1">
+    <div class="card-img-placeholder">
+      <div class="icon">⚜️</div>
+      <div class="label">Your Product Image</div>
+    </div>
+    <div class="card-overlay">
+      <div class="card-cat">Heritage Line</div>
+      <div class="card-name">Gold Earrings</div>
+      <div class="card-sub">Classic filigree work</div>
+      <a href="#" class="card-link">Discover Piece</a>
+    </div>
+  </div>
+
+  <div class="collection-card reveal reveal-delay-2">
+    <div class="card-img-placeholder">
+      <div class="icon">🌟</div>
+      <div class="label">Your Product Image</div>
+    </div>
+    <div class="card-overlay">
+      <div class="card-cat">Men's Collection</div>
+      <div class="card-name">Gold Chains</div>
+      <div class="card-sub">Bold, masculine design</div>
+      <a href="#" class="card-link">Discover Piece</a>
+    </div>
+  </div>
+
+</div>
+```
+
+  </section>
+
+  <!-- ── Banner ── -->
+
+  <div class="banner">
+    <div class="banner-title">"Crafted not merely to be worn, but to be remembered."</div>
+    <div class="banner-ornament">
+      <div class="banner-ornament-line"></div>
+      <span>✦</span>
+      <div class="banner-ornament-line"></div>
+    </div>
+    <div class="banner-sub">Shahsultons Gold — Purity. Precision. Prestige.</div>
+  </div>
+
+  <!-- ── Craftsmanship ── -->
+
+  <section class="craft" id="craft">
+    <div class="section-label reveal">Why Choose Us</div>
+    <h2 class="section-title reveal reveal-delay-1">The Art of <em>Craftsmanship</em></h2>
+    <div class="craft-grid">
+      <div class="craft-item reveal">
+        <div class="craft-icon">⚗️</div>
+        <div class="craft-name">Certified Purity</div>
+        <div class="craft-desc">Every piece is hallmarked and certified. We guarantee the purity of our gold with transparent documentation and independent testing.</div>
+      </div>
+      <div class="craft-item reveal reveal-delay-1">
+        <div class="craft-icon">🔨</div>
+        <div class="craft-name">Master Artisans</div>
+        <div class="craft-desc">Our craftsmen bring decades of expertise to each creation. Traditional techniques are honoured while embracing modern refinement.</div>
+      </div>
+      <div class="craft-item reveal reveal-delay-2">
+        <div class="craft-icon">🌿</div>
+        <div class="craft-name">Ethical Sourcing</div>
+        <div class="craft-desc">We source responsibly, ensuring every gram of gold is ethically obtained. Luxury with a conscience — that is our commitment to you.</div>
+      </div>
+      <div class="craft-item reveal reveal-delay-3">
+        <div class="craft-icon">♾️</div>
+        <div class="craft-name">Lifetime Service</div>
+        <div class="craft-desc">Your investment is protected forever. We offer lifetime cleaning, polishing, and repair services on every piece purchased from us.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Piece Showcase ── -->
+
+  <div class="showcase" id="showcase">
+    <div class="showcase-visual">
+      <div class="showcase-bg">
+        <div style="text-align:center">
+          <div style="font-size:6rem;margin-bottom:16px">💍</div>
+          <div style="font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.3em;color:rgba(201,168,76,.4);text-transform:uppercase">Featured Piece</div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase-info">
+      <div class="section-label">Piece of the Season</div>
+      <h2 class="section-title">The Sultana <em>Heritage</em> Set</h2>
+      <p>An exquisite bridal collection featuring a hand-engraved 22K gold necklace, matching bangles, and earrings — a tribute to royal traditions of the East.</p>
+      <div class="showcase-specs">
+        <div class="spec-row">
+          <span class="spec-key">Gold Purity</span>
+          <span class="spec-val">22 Karat</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Weight</span>
+          <span class="spec-val">85 Grams</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Stone Setting</span>
+          <span class="spec-val">Natural Rubies</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-key">Crafting Time</span>
+          <span class="spec-val">6–8 Weeks</span>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary"><span>Enquire Now</span></a>
+    </div>
+  </div>
+
+  <!-- ── Testimonials ── -->
+
+  <section class="testimonials">
+    <div class="section-label">Client Voices</div>
+    <h2 class="section-title">Worn with <em>Pride</em></h2>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"The bridal set I received from Shahsultons was beyond anything I imagined. The craftsmanship is extraordinary and the gold has a warmth that photographs cannot capture."</p>
+        <div class="test-author">Fatima Al-Rashid</div>
+        <div class="test-origin">Dubai, UAE</div>
+      </div>
+      <div class="test-card reveal reveal-delay-1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"I commissioned a custom necklace as a gift for my mother's 60th birthday. The team's attention to detail and personal service made the experience truly unforgettable."</p>
+        <div class="test-author">Amir Sultani</div>
+        <div class="test-origin">London, UK</div>
+      </div>
+      <div class="test-card reveal reveal-delay-2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-quote">"Three generations of my family have trusted Shahsultons Gold. The quality never wavers and the designs are always timeless. There is no other choice for fine gold."</p>
+        <div class="test-author">Nadia Karimov</div>
+        <div class="test-origin">Istanbul, Turkey</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ornament-divider">
+    <div class="ornament-divider-line"></div>
+    <div class="ornament-divider-icon">◈</div>
+    <div class="ornament-divider-line"></div>
+  </div>
+
+  <!-- ── Contact ── -->
+
+  <section class="contact" id="contact">
+    <div class="contact-info">
+      <div class="section-label reveal">Come Visit</div>
+      <h2 class="section-title reveal reveal-delay-1">Discover Our <em>Atelier</em></h2>
+      <p class="reveal reveal-delay-2">Step into the world of Shahsultons Gold. Our showroom is a sanctuary of luxury where you can experience our full collection, consult with our experts, and commission bespoke pieces crafted just for you.</p>
+      <div class="contact-details reveal reveal-delay-2">
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div class="contact-row-content">
+            <div class="contact-row-label">Our Showroom</div>
+            <div class="contact-row-val">Gold Bazaar, Main Street<br>Your City, Region</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-row-content">
+            <div class="contact-row-label">Opening Hours</div>
+            <div class="contact-row-val">Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div class="contact-row-content">
+            <div class="contact-row-label">Call Us</div>
+            <div class="contact-row-val">+1 (000) 000-0000</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-row-content">
+            <div class="contact-row-label">Email</div>
+            <div class="contact-row-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d3bbb6bfbfbc93a0bbb2bba0a6bfa7bcbda0b4bcbfb7fdb0bcbe">[email&#160;protected]</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal reveal-delay-1">
+      <div class="section-label">Send an Enquiry</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+1 000 000 0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>I'm Interested In</label>
+        <select>
+          <option>Bridal Collection</option>
+          <option>Necklaces & Sets</option>
+          <option>Rings & Bands</option>
+          <option>Earrings</option>
+          <option>Bangles & Bracelets</option>
+          <option>Bespoke / Custom Order</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell us what you're looking for…"></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry →</button>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Shahsultons Gold</div>
+        <div class="footer-brand-tagline">"Timeless gold, crafted for those<br>who value the extraordinary."</div>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Instagram">◈</a>
+          <a class="social-btn" href="#" title="Facebook">✦</a>
+          <a class="social-btn" href="#" title="WhatsApp">✉</a>
+          <a class="social-btn" href="#" title="Pinterest">⚜</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Collections</div>
+        <ul class="footer-links">
+          <li><a href="#">Necklaces</a></li>
+          <li><a href="#">Bridal Sets</a></li>
+          <li><a href="#">Bangles</a></li>
+          <li><a href="#">Earrings</a></li>
+          <li><a href="#">Rings</a></li>
+          <li><a href="#">Men's Gold</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Custom Orders</a></li>
+          <li><a href="#">Gold Valuation</a></li>
+          <li><a href="#">Repair & Restore</a></li>
+          <li><a href="#">Gold Exchange</a></li>
+          <li><a href="#">Gifting</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Shahsultons Gold. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Authenticity Guarantee</a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+
+```
+// Cursor
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * .12; ry += (my - ry) * .12;
+  cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObs
+```
